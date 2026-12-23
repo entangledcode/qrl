@@ -1,0 +1,12 @@
+-- A wrong causal claim, rejected with evidence.  This file does NOT type-check.
+--
+-- X and Z anticommute.  The switch detects that with one use of each: with the
+-- control in |+>, F finds it in |-> with certainty.  The author claims that a
+-- device with classical control of the order (QCCC) is enough to run it.
+--
+--   qrl check examples/lang/wrong_order.qrl   ->   type error, with the witness value
+
+let X : UniProc(2) = cptp([[0, 1], [1, 0]]) in
+let Z : UniProc(2) = cptp([[1, 0], [0, -1]]) in
+let S : QCCC(2) = switch(X, Z, |+>) in
+S

@@ -224,6 +224,32 @@ class SwitchWitness:
         """Witness value Tr[S W] of a process."""
         return self.evaluate(self.probabilities(process))
 
+    def to_dict(self) -> Dict[str, object]:
+        """Everything a lab needs to run the witness, as JSON-ready data.
+
+        States are [re, im] amplitude lists and unitaries are matrices of
+        [re, im] entries, in the computational basis.  The value is
+        sum(weight * p(outcome | prep, U_A, U_B)) over `terms`.
+        """
+        cx = lambda z: [float(z.real), float(z.imag)]
+        return {
+            "witness": "quantum switch, qubit target prepared in |0>",
+            "value": "sum of weight * p(outcome | prep, U_A, U_B) over terms",
+            "separable_bound_exact": "-1/131072",
+            "predicted_value": self.predicted_value,
+            "states": {k: [cx(z) for z in v] for k, v in QUBIT_STATES.items()},
+            "unitaries": {k: [[cx(z) for z in row] for row in U]
+                          for k, U in WITNESS_UNITARIES.items()},
+            "terms": [{"prep": p, "U_A": a, "U_B": b, "outcome": s, "weight": c}
+                      for p, a, b, s, c in self.terms],
+        }
+
+    def export(self, path) -> None:
+        """Write to_dict() to `path` as JSON (weights round-trip exactly)."""
+        import json
+        with open(path, "w", encoding="utf-8") as fh:
+            json.dump(self.to_dict(), fh, ensure_ascii=False, indent=1)
+
     def certifies(self, process: Union[ProcessMatrix, np.ndarray],
                   tol: float = 1e-9) -> bool:
         """True if the process's witness value is below the separable bound."""
@@ -342,6 +368,27 @@ def _bareiss_positive_definite(A: List[List[int]]) -> bool:
     return True
 
 
+def _forbidden_by_order(k: Tuple[int, ...], first_out: int, second_in: int,
+                        second_out: int) -> bool:
+    """True if every W_k obeying the comb conditions of its order has zero
+    coefficient on the Pauli string k (positions P_O A_I A_O B_I B_O F):
+    Tr_F W = W' (x) 1 on the second output, and Tr_{second input} W' = W'' (x) 1
+    on the first output."""
+    if k[5] != 0:
+        return False
+    if k[second_out] != 0:
+        return True
+    return k[second_in] == 0 and k[first_out] != 0
+
+
+def _supports_ok(Q0: Dict, Q1: Dict, Y: Dict) -> bool:
+    """The support conditions the certificate relies on: Tr[Q_k W_k] = 0 for
+    each order, and Tr[Y (W_0 + W_1)] = 0 (normalisation at P's output)."""
+    return (all(_forbidden_by_order(k, 2, 3, 4) for k in Q0)          # P < A < B < F
+            and all(_forbidden_by_order(k, 4, 1, 2) for k in Q1)      # P < B < A < F
+            and all(k[0] != 0 and not any(k[1:]) for k in Y))
+
+
 def verify_exact_certificate() -> Dict[str, object]:
     """
     Check, in exact rational arithmetic, that the shipped witness satisfies
@@ -351,11 +398,12 @@ def verify_exact_certificate() -> Dict[str, object]:
     with the certificate in qrl._switch_witness_cert (TAU ~ -1e-6).  No
     floating point enters the check: S is rebuilt from the shipped weights as
     exact rationals, and positivity of M_0, M_1 is decided by integer
-    elimination.  Takes a few seconds.
+    elimination.  The supports of Q_0, Q_1 and Y are checked too: without
+    that, positivity alone would prove nothing.  Takes a few seconds.
 
     Returns:
-        dict with 'valid' (bool), 'separable_bound' (Fraction, = 8 TAU) and
-        'branches' (positive-definiteness of M_0 and M_1).
+        dict with 'valid' (bool), 'separable_bound' (Fraction, = 8 TAU),
+        'branches' (positive-definiteness of M_0 and M_1) and 'supports' (bool).
     """
     from fractions import Fraction
     from qrl._switch_witness_cert import TAU_NUM, TAU_DEN, Q0, Q1, Y
@@ -365,9 +413,10 @@ def verify_exact_certificate() -> Dict[str, object]:
         raise ValueError("witness has imaginary Pauli components; the certificate assumes S real")
     tau = Fraction(TAU_NUM, TAU_DEN)
     as_dict = lambda rows: {tuple(int(c) for c in k): Fraction(n, d) for k, n, d in rows}
-    Yd = as_dict(Y)
+    Yd, Q0d, Q1d = as_dict(Y), as_dict(Q0), as_dict(Q1)
+    supports = _supports_ok(Q0d, Q1d, Yd)
     results = []
-    for Q in (as_dict(Q0), as_dict(Q1)):
+    for Q in (Q0d, Q1d):
         coeffs = dict(S)
         for k, v in list(Q.items()) + list(Yd.items()):
             coeffs[k] = coeffs.get(k, 0) - v
@@ -389,7 +438,8 @@ def verify_exact_certificate() -> Dict[str, object]:
             for r, c in zip(rows, cols):
                 M[r][c] += vi * int(P[r, c])
         results.append(_bareiss_positive_definite(M))
-    return {"valid": all(results), "separable_bound": 8 * tau, "branches": results}
+    return {"valid": all(results) and supports, "separable_bound": 8 * tau,
+            "branches": results, "supports": supports}
 
 
 @lru_cache(maxsize=1)

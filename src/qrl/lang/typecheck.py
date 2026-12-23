@@ -141,7 +141,7 @@ class _Rules:
             if not T.is_subtype(vty, want):
                 raise QRLTypeError(
                     f"annotation mismatch: {t.name!r} declared {want}, "
-                    f"bound value has type {vty}",
+                    f"bound value has type {vty}{_why_not(vty, want)}",
                     t.annot.line, t.annot.col,
                 )
             vty = want
@@ -339,6 +339,24 @@ def _as_proc(ty: T.Type, node: ast.Term) -> T.Proc:
     if isinstance(ty, T.UniProc):
         return T.Proc(ty.d, ty.d)          # UniProc(d) <: Proc(d, d)
     raise QRLTypeError(f"expected a process, got {ty}", node.line, node.col)
+
+
+def _why_not(have: T.Type, want: T.Type) -> str:
+    """The certificate that refutes the claim `have <: want`, if we have one."""
+    if not (isinstance(have, T.Switch) and isinstance(want, T.CausalClass)
+            and have.d == want.d):
+        return ""
+    if want.kind in ("QCFO", "QCCC"):
+        # Switch Soundness: the witness is >= -2^-17 on all of QC-CC (which
+        # contains QC-FO); for d > 2 the same value holds with channel settings.
+        from qrl.switch_witness import switch_witness
+        w = switch_witness()
+        return (f"; the switch is certified causally nonseparable (witness "
+                f"{w.predicted_value:.4f}, every {want.kind} process scores >= -2^-17; "
+                f"{len(w.settings)} settings)")
+    if want.kind == "Noncausal":
+        return "; the switch is certified inside QC-QC, so it violates no causal inequality"
+    return ""
 
 
 def _refine(t: "ast.PM", want: "T.CausalClass") -> object:

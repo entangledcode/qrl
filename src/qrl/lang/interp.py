@@ -1,7 +1,7 @@
 """Interpreter for the QRL surface language.
 
 Evaluates a type-checked AST following the small-step operational semantics of
-`papers/qpl-2026/quantum-causal-structure.tex` Section 2.3.  State is carried as
+the core calculus.  State is carried as
 density matrices throughout (the paper's "values are density matrices rho ...").
 
 Sessions A and B cover the basic, relational, and unitary-causal strata:

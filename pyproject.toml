@@ -48,10 +48,10 @@ ml = [
 qrl = "qrl.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/dcoldeira/quantum-relational-language"
-Documentation = "https://github.com/dcoldeira/quantum-relational-language/docs"
-Repository = "https://github.com/dcoldeira/quantum-relational-language"
-"Issue Tracker" = "https://github.com/dcoldeira/quantum-relational-language/issues"
+Homepage = "https://github.com/entangledcode/qrl"
+Documentation = "https://github.com/entangledcode/qrl/tree/main/docs"
+Repository = "https://github.com/entangledcode/qrl"
+"Issue Tracker" = "https://github.com/entangledcode/qrl/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]

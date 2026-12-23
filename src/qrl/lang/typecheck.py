@@ -1,7 +1,6 @@
 """Static type checker for the QRL surface language.
 
-Implements the thirteen typing rules of
-`papers/qpl-2026/quantum-causal-structure.tex` (Section 2.2):
+Implements the typing rules of the core calculus (see `docs/surface-syntax.md`):
 
     basic       T-Var  T-Qubit  T-Let
     relational  T-Entangle-2  T-Entangle-N  T-Ask  T-Tensor

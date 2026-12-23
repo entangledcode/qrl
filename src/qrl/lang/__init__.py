@@ -11,8 +11,8 @@ Public API:
     ''')
     #  -> Switch(2)
 
-The thirteen typing rules implemented here are exactly those of
-`papers/qpl-2026/quantum-causal-structure.tex`, Section 2.2.
+The thirteen typing rules implemented here are described in
+`docs/surface-syntax.md`.
 """
 
 from __future__ import annotations

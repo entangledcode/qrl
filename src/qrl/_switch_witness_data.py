@@ -12,7 +12,7 @@ is >= 0 for every causally separable process and -0.1694 for the switch (target 
 Weights come from an SDP (generalised-robustness normalisation), symmetrised over
 complex-conjugate settings so the witness is real, and labelled in the physical
 (transposed Choi) convention. Do not edit by hand: regenerate
-with papers/qpl-2026/witness/switch_witness_4party.py and re-run
+from the SDP and re-run
 tests/test_switch_witness.py.
 """
 

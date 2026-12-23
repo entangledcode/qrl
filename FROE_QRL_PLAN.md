@@ -60,7 +60,7 @@ typed language that compiles down to the Python library:
 | --- | --- |
 | `lexer.py` / `tokens.py` | Tokenizer |
 | `parser.py` / `ast.py` | Parser → AST |
-| `types.py` / `typecheck.py` | Type system — 13 typing rules (T-Var, T-Qubit, T-Let, T-Entangle-N, T-Tensor, T-Seq, T-PM, T-DAG, T-Do, …), see `INTERP_PLAN.md` |
+| `types.py` / `typecheck.py` | Type system — 13 typing rules (T-Var, T-Qubit, T-Let, T-Entangle-N, T-Tensor, T-Seq, T-PM, T-DAG, T-Do, …), see `docs/surface-syntax.md` |
 | `interp.py` | Interpreter — every term form executes (Sessions A–D, complete as of Sept 6, 2026) |
 | `errors.py` | `QRLRuntimeError` etc. |
 
@@ -84,7 +84,7 @@ clearest "how do I write QRL" reference.
 during development. Froe should check what's actually runnable before
 assuming `pytest` works.
 
-**Docs to read before writing QRL code:** `LANG_PLAN.md`, `INTERP_PLAN.md`
+**Docs to read before writing QRL code:** `docs/surface-syntax.md`
 (surface language + interpreter design, phased history),
 `docs/surface-syntax.md`.
 
@@ -108,10 +108,10 @@ task from the backlog below and run it interactively.
 
 | Task | Phase | Source | Notes |
 | --- | --- | --- | --- |
-| Runtime error messages with carets, extended to phases B/C (Cptp/Seq/Switch, PM/DAG/Do) | 1 | `INTERP_PLAN.md` D-polish | Session A already has this; mechanical extension |
-| Update `docs/surface-syntax.md` "Not yet covered" section | 1 | `INTERP_PLAN.md` D-polish | Doc-only, zero code risk |
-| Property tests: well-typed-doesn't-get-stuck (fuzz, not proof) | 1–2 | `INTERP_PLAN.md` Session E (optional) | Contained to `tests/` |
-| Property tests: round-trip `parse → check → run` on all `examples/lang/` | 1–2 | `INTERP_PLAN.md` Session E (optional) | Contained to `tests/` |
+| Runtime error messages with carets, extended to phases B/C (Cptp/Seq/Switch, PM/DAG/Do) | 1 | Interpreter polish | Session A already has this; mechanical extension |
+| Update `docs/surface-syntax.md` "Not yet covered" section | 1 | Interpreter polish | Doc-only, zero code risk |
+| Property tests: well-typed-doesn't-get-stuck (fuzz, not proof) | 1–2 | Optional | Contained to `tests/` |
+| Property tests: round-trip `parse → check → run` on all `examples/lang/` | 1–2 | Optional | Contained to `tests/` |
 | QRL Book Ch 15 — QuantumSwitch Soundness (still placeholder) | 2 | `project_qrl_book` memory | Larger, needs the Soundness Theorem explained correctly — review closely |
 | Additional tests for existing `qrl.lang` modules | 1 | This session | Good first task — no new surface area, just coverage |
 | **QRL as a framework for physics** — explore using QRL's causal-structure/relational-correlation primitives to model physical systems directly (not just language-internals work), leaning into what makes QRL different from circuit-first SDKs | 2–3 | User, this session | Open-ended and exploratory by nature — bigger and harder to review at a glance than the other backlog items, so needs a track record first. No concrete task shape yet; first step next session is probably scoping *what* to model, not writing code |

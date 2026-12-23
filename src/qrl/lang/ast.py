@@ -1,8 +1,7 @@
 """Abstract syntax for the QRL surface language.
 
-Term nodes correspond 1:1 to Definition 2 of
-`papers/qpl-2026/quantum-causal-structure.tex`.  Type-annotation nodes
-correspond to Definition 1.  Every node keeps `(line, col)` for diagnostics.
+Term nodes correspond 1:1 to the term forms of the core calculus, and
+type-annotation nodes to its types (see `docs/surface-syntax.md`).  Every node keeps `(line, col)` for diagnostics.
 """
 
 from __future__ import annotations

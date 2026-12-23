@@ -5,7 +5,7 @@
 *Formerly known as QPL (Quantum Process Language) — renamed January 2026 to avoid conflict with Selinger's QPL (2004)*
 
 [![Zenodo](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.18292199-blue)](https://doi.org/10.5281/zenodo.18292199)
-[![Tests](https://img.shields.io/badge/Tests-1042%20passing-brightgreen)](tests/)
+[![Tests](https://img.shields.io/badge/Tests-1080%20passing-brightgreen)](tests/)
 [![Lines](https://img.shields.io/badge/Code-~18000%20lines-blue)](src/)
 [![Photonic](https://img.shields.io/badge/Photonic-Verified-purple)](examples/quandela/)
 [![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -193,7 +193,7 @@ qrl> quit
 
 ## Implementation Status
 
-**~18,000 lines of code | 1,042 tests passing | Full photonic pipeline verified**
+**~18,000 lines of code | 1,080 tests passing | Full photonic pipeline verified**
 
 ### Stage 0-3: Core Language & MBQC Compiler (Complete)
 
@@ -347,7 +347,7 @@ rho = QuantumCommonCause(n=2).state()
 python -m pytest tests/ -v
 ```
 
-- **1,042 tests passing** (32 skipped; a few need the optional `cvxpy`)
+- **1,080 tests passing** (32 skipped; a few need the optional `cvxpy`)
 - **Bell correlations** verified (CHSH violation S = 2.83; hardware S = 2.61 ± 0.08)
 - **Loophole-free Bell test** modelled (Hensen et al. 2015 — η_crit, heralded state, p-value)
 - **GHZ paradox** demonstrated (Mermin inequality M = 4, classical limit 2)
@@ -454,7 +454,7 @@ qrl/
 │       ├── bell.py          # CHSH inequality, BellTest, noisy Werner states
 │       ├── ghz.py           # GHZ paradox, Mermin inequality
 │       └── hensen.py        # Loophole-free Bell test (Hensen et al. 2015)
-├── tests/                   # 1,042 tests
+├── tests/                   # 1,080 tests
 ├── examples/
 │   ├── lang/                # .qrl programs (switch, refinement types, OCB, causal loop)
 │   ├── pennylane/

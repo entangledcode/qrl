@@ -1,6 +1,6 @@
 """Tests for the QRL static type checker.
 
-One or more tests per typing rule of quantum-causal-structure.tex Section 2.2,
+One or more tests per typing rule of the core calculus,
 plus the negative cases the rules are designed to reject.
 """
 

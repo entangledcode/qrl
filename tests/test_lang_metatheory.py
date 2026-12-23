@@ -1,6 +1,6 @@
 """Executable check of Subject Reduction and Progress for the core calculus.
 
-The paper (quantum-causal-structure.tex, Section 2.5) proves, for the core calculus
+The properties proved for the core calculus
 (everything except dag/do):
 
   * Progress: a closed well-typed term is a value or steps, with step

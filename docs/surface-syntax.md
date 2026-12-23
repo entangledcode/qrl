@@ -1,7 +1,6 @@
 # QRL surface syntax
 
-A concrete syntax for QRL-Core, the calculus of
-`papers/qpl-2026/quantum-causal-structure.tex`. The parser and the static type
+A concrete syntax for QRL-Core, the core calculus of QRL. The parser and the static type
 checker live in `src/qrl/lang/`.
 
 ```
